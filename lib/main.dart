@@ -79,9 +79,13 @@ class _WeatherAppState extends State<WeatherApp> {
 
     try {
       final index = _indexController.text;
-      if (index.length != 7) {
-        throw 'Invalid index';
+      if (index.isEmpty) {
+        throw 'Student Index cannot be empty';
       }
+      else if (index.length != 7) {
+        throw 'Invalid Student Index';
+      }
+
       final firstTwo = int.parse(index.substring(0, 2));
       final nextTwo = int.parse(index.substring(2, 4));
       final lat = 5 + (firstTwo / 10.0);
@@ -117,7 +121,11 @@ class _WeatherAppState extends State<WeatherApp> {
       }
     } catch (e) {
       setState(() {
-        _errorMessage = e.toString();
+        if (e is String) {
+          _errorMessage = e;
+        } else {
+          _errorMessage = 'An error occurred. Please check your network connection.';
+        }
       });
     } finally {
       setState(() {
